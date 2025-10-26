@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:replace="${title}">Coleção de GIFs</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a th:href="@{/gifs}" style="text-decoration: none; color: inherit;">
+                <h1>GIFs Collection</h1>
+            </a>
+        </header>
+        
+        <main th:replace="${content}">
+            <!-- Conteúdo da página será inserido aqui -->
+        </main>
+        
+        <footer>
+            <p style="text-align: center; margin-top: 40px; color: #999;">Desenvolvido com Spring Web e Thymeleaf</p>
+        </footer>
+    </div>
+</body>
+</html>

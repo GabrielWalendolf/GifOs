@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Cadastrar Novo GIF</title>
+</head>
+<body>
+    <main th:fragment="content">
+        <h2>Cadastrar Novo GIF</h2>
+        <a th:href="@{/gifs}" style="display: block; margin-bottom: 20px;">&larr; Voltar para a Lista</a>
+
+        <form th:action="@{/gifs/salvar}" th:object="${gif}" method="post">
+            
+            <div class="form-group">
+                <label for="titulo">Título:</label>
+                <input type="text" id="titulo" th:field="*{titulo}" placeholder="Ex: Gato Fofo Dormindo">
+                <p th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}" class="error"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="url">URL do GIF:</label>
+                <input type="url" id="url" th:field="*{url}" placeholder="Ex: https://giphy.com/gifs/cat-sleep-cute-example.gif">
+                <p th:if="${#fields.hasErrors('url')}" th:errors="*{url}" class="error"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="tags">Tags (separadas por vírgula):</label>
+                <input type="text" id="tags" th:field="*{tags}" placeholder="Ex: gato, fofo, sono, meme">
+            </div>
+
+            <div class="form-group">
+                <label for="descricaoConteudo">Descrição do Conteúdo:</label>
+                <input type="text" id="descricaoConteudo" th:field="*{descricaoConteudo}" placeholder="Ex: Um gato persa dormindo em uma caixa de papelão.">
+            </div>
+
+            <div class="form-group">
+                <label for="tamanhoArquivo">Tamanho do Arquivo:</label>
+                <input type="text" id="tamanhoArquivo" th:field="*{tamanhoArquivo}" placeholder="Ex: 72KB">
+            </div>
+
+            <div class="form-group">
+                <label for="dimensoes">Dimensões:</label>
+                <input type="text" id="dimensoes" th:field="*{dimensoes}" placeholder="Ex: 320x320">
+            </div>
+            
+            <div class="form-group">
+                <label for="dataUpload">Data de Upload (Opcional):</label>
+                <!-- O campo dataCriacao é preenchido automaticamente no Controller/Model -->
+                <input type="datetime-local" id="dataUpload" th:field="*{dataUpload}">
+            </div>
+
+            <button type="submit" class="btn btn-primary">Salvar GIF</button>
+            <a th:href="@{/gifs}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </main>
+</body>
+</html>

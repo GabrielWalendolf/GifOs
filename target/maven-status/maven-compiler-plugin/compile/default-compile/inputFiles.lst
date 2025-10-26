@@ -1,0 +1,4 @@
+/home/ubuntu/gif-collection/src/main/java/br/com/manus/gifcollection/GifCollectionApplication.java
+/home/ubuntu/gif-collection/src/main/java/br/com/manus/gifcollection/model/Gif.java
+/home/ubuntu/gif-collection/src/main/java/br/com/manus/gifcollection/repository/GifRepository.java
+/home/ubuntu/gif-collection/src/main/java/br/com/manus/gifcollection/controller/GifController.java

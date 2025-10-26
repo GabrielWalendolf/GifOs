@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Detalhes do GIF</title>
+</head>
+<body>
+    <main th:fragment="content">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2 th:text="${gif.titulo}">Detalhes do GIF</h2>
+            <div>
+                <a th:href="@{/gifs/editar/{id}(id=${gif.id})}" class="btn btn-primary">Editar</a>
+                <a th:href="@{/gifs}" class="btn btn-secondary">Voltar para Lista</a>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 4px;">
+            <img th:src="${gif.url}" alt="GIF Completo" style="max-width: 100%; height: auto; border-radius: 4px;">
+        </div>
+
+        <dl class="gif-details">
+            <dt>ID:</dt>
+            <dd th:text="${gif.id}"></dd>
+
+            <dt>Título:</dt>
+            <dd th:text="${gif.titulo}"></dd>
+
+            <dt>URL:</dt>
+            <dd><a th:href="${gif.url}" target="_blank" th:text="${gif.url}"></a></dd>
+
+            <dt>Tags:</dt>
+            <dd th:text="${gif.tags} ?: 'Nenhuma tag'"></dd>
+            
+            <dt>Descrição do Conteúdo:</dt>
+            <dd th:text="${gif.descricaoConteudo} ?: 'N/A'"></dd>
+
+            <dt>Tamanho do Arquivo:</dt>
+            <dd th:text="${gif.tamanhoArquivo} ?: 'N/A'"></dd>
+
+            <dt>Dimensões:</dt>
+            <dd th:text="${gif.dimensoes} ?: 'N/A'"></dd>
+
+            <dt>Data de Criação (Registro):</dt>
+            <dd th:text="${#temporals.format(gif.dataCriacao, 'dd/MM/yyyy HH:mm')}"></dd>
+
+            <dt>Data de Upload (Original):</dt>
+            <dd th:text="${gif.dataUpload} ? ${#temporals.format(gif.dataUpload, 'dd/MM/yyyy HH:mm')} : 'N/A'"></dd>
+        </dl>
+    </main>
+</body>
+</html>

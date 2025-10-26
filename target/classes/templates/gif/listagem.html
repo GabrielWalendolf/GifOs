@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Listagem de GIFs</title>
+</head>
+<body>
+    <main th:fragment="content">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2>Todos os GIFs</h2>
+            <a th:href="@{/gifs/novo}" class="btn btn-primary">Novo GIF</a>
+        </div>
+
+        <div th:if="${mensagem}" class="alert alert-success" style="padding: 10px; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; border-radius: 4px; margin-bottom: 15px;">
+            <p th:text="${mensagem}"></p>
+        </div>
+
+        <div th:if="${gifs.isEmpty()}" style="text-align: center; padding: 50px; background-color: #f9f9f9; border-radius: 4px;">
+            <p>Nenhum GIF cadastrado ainda. <a th:href="@{/gifs/novo}">Cadastre o primeiro!</a></p>
+        </div>
+
+        <div class="gif-grid" th:unless="${gifs.isEmpty()}">
+            <div class="gif-card" th:each="gif : ${gifs}">
+                <img th:src="${gif.url}" alt="GIF Preview" style="height: 150px; width: 100%; object-fit: cover;">
+                <div class="gif-info">
+                    <h3 th:text="${gif.titulo}">Título do GIF</h3>
+                    <p style="font-size: 0.8em; color: #666;" th:text="${gif.tags} ?: 'Sem tags'"></p>
+                </div>
+                <div class="gif-actions">
+                    <a th:href="@{/gifs/detalhes/{id}(id=${gif.id})}" class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.9em;">Visualizar</a>
+                    <a th:href="@{/gifs/editar/{id}(id=${gif.id})}" class="btn btn-primary" style="padding: 5px 10px; font-size: 0.9em;">Editar</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
