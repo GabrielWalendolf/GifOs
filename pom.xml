@@ -15,7 +15,8 @@
 	<description>Sistema Web de Coleção de GIFs com Spring Boot</description>
 
 	<properties>
-		<java.version>11</java.version>
+		<java.version>17</java.version>
+		<maven.compiler.release>17</maven.compiler.release>
 	</properties>
 
 	<dependencies>

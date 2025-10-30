@@ -1,0 +1,4 @@
+br\com\manus\gifcollection\GifCollectionApplication.class
+br\com\manus\gifcollection\model\Gif.class
+br\com\manus\gifcollection\repository\GifRepository.class
+br\com\manus\gifcollection\controller\GifController.class

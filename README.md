@@ -59,5 +59,5 @@ A entidade principal do sistema possui os seguintes atributos:
 | `dataUpload`        | `LocalDateTime` | Data de upload original do GIF (opcional).          |
 
 ---
-*Este projeto foi gerado e desenvolvido pela IA Manus.*
+*este projeto foi feito por Gabriel Walendolf & Caio Grubba.*
 '''

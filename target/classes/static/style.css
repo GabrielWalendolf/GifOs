@@ -1,151 +1,233 @@
 body {
-    font-family: 'Arial', sans-serif;
-    background-color: #f8f8f8; /* Fundo cinza muito claro */
-    color: #111;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    background-color: #f7f7f7; /* Fundo cinza claro minimalista */
+    color: #111111;
     margin: 0;
-    padding: 20px;
+    padding: 0;
+    line-height: 1.6;
 }
 
 .container {
-    max-width: 1200px;
+    max-width: 1000px;
     margin: 0 auto;
-    padding: 20px;
-    background-color: #fff;
+    padding: 40px 20px;
+    background-color: #ffffff; /* Container principal branco */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Sombra suave */
     border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+header {
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e0e0e0; /* Linha divisória mais marcante */
 }
 
 h1 {
-    color: #333;
-    border-bottom: 2px solid #eee;
-    padding-bottom: 10px;
-    margin-bottom: 20px;
+    font-size: 2.8em;
+    font-weight: 800; /* Mais negrito */
+    color: #000000;
+    margin: 0;
+    letter-spacing: -0.5px;
 }
 
-/* Botões */
+h2 {
+    font-size: 2em;
+    font-weight: 700;
+    color: #333333;
+    margin: 0 0 25px 0;
+}
+
+/* Botões - Estilo minimalista e moderno */
 .btn {
     display: inline-block;
-    padding: 10px 15px;
+    padding: 12px 25px;
     margin: 5px 0;
-    border: none;
-    border-radius: 4px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
     cursor: pointer;
     text-decoration: none;
-    font-weight: bold;
-    transition: background-color 0.3s ease;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    font-size: 1em;
+    text-align: center;
 }
 
 .btn-primary {
-    background-color: #007bff; /* Azul de destaque */
+    background-color: #007bff; /* Azul primário */
     color: #fff;
+    border-color: #007bff;
 }
 
 .btn-primary:hover {
     background-color: #0056b3;
+    border-color: #0056b3;
+    box-shadow: 0 2px 6px rgba(0, 123, 255, 0.2);
 }
 
 .btn-secondary {
-    background-color: #6c757d; /* Cinza secundário */
-    color: #fff;
+    background-color: #ffffff;
+    color: #6c757d; /* Cinza secundário */
+    border-color: #ced4da;
 }
 
 .btn-secondary:hover {
-    background-color: #5a6268;
+    background-color: #f8f9fa;
+    border-color: #adb5bd;
 }
 
 .btn-danger {
-    background-color: #dc3545; /* Vermelho para exclusão */
+    background-color: #dc3545;
     color: #fff;
+    border-color: #dc3545;
 }
 
 .btn-danger:hover {
     background-color: #c82333;
+    border-color: #c82333;
 }
 
 /* Formulário */
 .form-group {
-    margin-bottom: 15px;
+    margin-bottom: 20px;
 }
 
 .form-group label {
     display: block;
-    margin-bottom: 5px;
-    font-weight: bold;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #495057;
 }
 
 .form-group input[type="text"],
 .form-group input[type="url"],
 .form-group input[type="datetime-local"] {
     width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
     box-sizing: border-box;
-    font-size: 16px;
+    font-size: 1em;
+    color: #495057;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    outline: none;
 }
 
 .form-group .error {
     color: #dc3545;
-    font-size: 0.9em;
+    font-size: 0.85em;
     margin-top: 5px;
 }
 
-/* Grid de Listagem (Minimalista) */
+/* Grid de Listagem */
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
 .gif-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 20px;
-    margin-top: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 0;
 }
 
 .gif-card {
-    border: 1px solid #eee;
-    border-radius: 4px;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
     overflow: hidden;
-    background-color: #fff;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-    transition: box-shadow 0.3s ease;
+    background-color: #ffffff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .gif-card:hover {
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
 }
 
 .gif-card img {
+    height: 200px;
     width: 100%;
-    height: auto;
     display: block;
     object-fit: cover;
 }
 
 .gif-info {
-    padding: 10px;
+    padding: 15px;
 }
 
 .gif-info h3 {
     margin: 0 0 5px 0;
-    font-size: 1.1em;
-    color: #333;
+    font-size: 1.3em;
+    font-weight: 700;
+    color: #343a40;
+}
+
+.gif-info p {
+    font-size: 0.9em;
+    color: #6c757d;
+    margin: 0;
 }
 
 .gif-actions {
     display: flex;
-    justify-content: space-between;
-    padding: 10px;
-    border-top: 1px solid #eee;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 15px;
+    border-top: 1px solid #e9ecef;
+}
+
+.gif-actions .btn {
+    padding: 8px 15px;
+    font-size: 0.9em;
 }
 
 /* Detalhes */
+.gif-details {
+    margin-top: 20px;
+    padding: 30px;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+
 .gif-details dt {
-    font-weight: bold;
-    margin-top: 10px;
-    color: #555;
+    font-weight: 700;
+    margin-top: 15px;
+    color: #343a40;
+    font-size: 1em;
 }
 
 .gif-details dd {
     margin-left: 0;
-    padding-left: 10px;
-    border-left: 3px solid #007bff;
+    padding-left: 0;
     margin-bottom: 15px;
+    color: #495057;
 }
 
+.gif-details img {
+    border-radius: 8px;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+/* Mensagens de feedback */
+.alert {
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}

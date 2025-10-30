@@ -4,9 +4,244 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title th:replace="${title}">Coleção de GIFs</title>
-    <link rel="stylesheet" th:href="@{/style.css}">
+    <style>
+        body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    background-color: #f7f7f7; /* Fundo cinza claro minimalista */
+    color: #111111;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    background-color: #ffffff; /* Container principal branco */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Sombra suave */
+    border-radius: 8px;
+}
+
+header {
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e0e0e0; /* Linha divisória mais marcante */
+}
+
+h1 {
+    font-size: 2.8em;
+    font-weight: 800; /* Mais negrito */
+    color: #000000;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+h2 {
+    font-size: 2em;
+    font-weight: 700;
+    color: #333333;
+    margin: 0 0 25px 0;
+}
+
+/* Botões - Estilo minimalista e moderno */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    margin: 5px 0;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    font-size: 1em;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: #007bff; /* Azul primário */
+    color: #fff;
+    border-color: #007bff;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+    box-shadow: 0 2px 6px rgba(0, 123, 255, 0.2);
+}
+
+.btn-secondary {
+    background-color: #ffffff;
+    color: #6c757d; /* Cinza secundário */
+    border-color: #ced4da;
+}
+
+.btn-secondary:hover {
+    background-color: #f8f9fa;
+    border-color: #adb5bd;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    color: #fff;
+    border-color: #dc3545;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+    border-color: #c82333;
+}
+
+/* Formulário */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #495057;
+}
+
+.form-group input[type="text"],
+.form-group input[type="url"],
+.form-group input[type="datetime-local"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1em;
+    color: #495057;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+.form-group .error {
+    color: #dc3545;
+    font-size: 0.85em;
+    margin-top: 5px;
+}
+
+/* Grid de Listagem */
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.gif-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 0;
+}
+
+.gif-card {
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #ffffff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gif-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.gif-card img {
+    height: 200px;
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.gif-info {
+    padding: 15px;
+}
+
+.gif-info h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.3em;
+    font-weight: 700;
+    color: #343a40;
+}
+
+.gif-info p {
+    font-size: 0.9em;
+    color: #6c757d;
+    margin: 0;
+}
+
+.gif-actions {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 15px;
+    border-top: 1px solid #e9ecef;
+}
+
+.gif-actions .btn {
+    padding: 8px 15px;
+    font-size: 0.9em;
+}
+
+/* Detalhes */
+.gif-details {
+    margin-top: 20px;
+    padding: 30px;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+
+.gif-details dt {
+    font-weight: 700;
+    margin-top: 15px;
+    color: #343a40;
+    font-size: 1em;
+}
+
+.gif-details dd {
+    margin-left: 0;
+    padding-left: 0;
+    margin-bottom: 15px;
+    color: #495057;
+}
+
+.gif-details img {
+    border-radius: 8px;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+/* Mensagens de feedback */
+.alert {
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+    </style>
 </head>
-<body>
+<body th:fragment="layout(title, content)">
     <div class="container">
         <header>
             <a th:href="@{/gifs}" style="text-decoration: none; color: inherit;">
@@ -24,3 +259,4 @@
     </div>
 </body>
 </html>
+
